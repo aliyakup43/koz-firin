@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Köz Fırın | Taş fırında günlük ekmek</title>
+<meta name="description" content="Köz Fırın: taş fırında ekşi mayalı ekmek, simit ve pide. Sıcak ekmek saatleri, günlük ürünler ve WhatsApp ile sipariş.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bitter@5/latin-ext-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bitter@5/latin-ext-500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/latin-ext-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/latin-ext-700.css">
+<style>
+  :root{
+    --kobalt:#1B3A8C; --kobalt-dark:#132A66; --kabuk:#D9952F; --kabuk-light:#F6D9A8;
+    --sis:#EEF2F8; --ink:#16213E; --muted:#5B6478; --white:#FFFFFF;
+    --display:"Bitter", Georgia, serif; --body:"DM Sans", "Segoe UI", Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  body{font-family:var(--body);color:var(--ink);background:var(--white);font-size:17px;line-height:1.55}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--kabuk);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+
+  /* çini şeridi */
+  .cini{height:18px;background:
+    radial-gradient(circle at 9px 9px,var(--kabuk) 0 3px,transparent 3.5px) 0 0/36px 18px,
+    radial-gradient(circle at 27px 9px,transparent 0 5px,var(--white) 5.5px 6.5px,transparent 7px) 0 0/36px 18px,
+    var(--kobalt-dark)}
+
+  header{background:var(--kobalt);color:var(--white)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{font-family:var(--display);font-weight:700;font-size:26px;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .logo svg{width:34px;height:34px}
+  nav{display:flex;align-items:center;gap:28px;font-size:15px}
+  nav a.link{text-decoration:none;opacity:.85}
+  nav a.link:hover{opacity:1}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;border-radius:8px;padding:12px 20px;font-size:16px;border:0;cursor:pointer;font-family:var(--body)}
+  .btn-kabuk{background:var(--kabuk);color:var(--ink)}
+  .btn-kabuk:hover{background:#E6A440}
+  .btn-line{border:1.5px solid rgba(255,255,255,.55);color:var(--white)}
+
+  .hero{background:var(--kobalt);color:var(--white);padding:56px 0 88px}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+  h1{font-family:var(--display);font-weight:700;font-size:64px;line-height:1.02;letter-spacing:-1.5px;margin-bottom:22px;max-width:11ch}
+  .lead{font-size:19px;max-width:44ch;opacity:.88;margin-bottom:32px}
+  .hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* fırın panosu */
+  .pano{background:var(--white);color:var(--ink);border-radius:14px;padding:30px 30px 24px;box-shadow:0 24px 0 -8px var(--kobalt-dark)}
+  .pano h2{font-family:var(--display);font-size:22px;font-weight:700;margin-bottom:4px}
+  .pano .now{color:var(--muted);font-size:14px;margin-bottom:20px}
+  .next{background:var(--kabuk-light);border-radius:10px;padding:18px 20px;margin-bottom:18px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .next .t{font-family:var(--display);font-size:44px;font-weight:700;line-height:1;color:var(--kobalt)}
+  .next .c{font-size:15px;text-align:right;color:var(--ink)}
+  .next .c b{display:block;font-size:20px}
+  .times{list-style:none}
+  .times li{display:flex;justify-content:space-between;gap:12px;text-align:right;padding:11px 2px;border-top:1px solid #E3E8F1;font-size:16px}
+  .times li span:first-child{font-weight:700;font-variant-numeric:tabular-nums}
+  .times li.past{color:#9AA3B5}
+  .times li.past span:last-child::after{content:" · çıktı"}
+  .times li.is-next{color:var(--kobalt);font-weight:700}
+
+  section{padding:96px 0}
+  h2.sec{font-family:var(--display);font-size:40px;letter-spacing:-.8px;line-height:1.1;margin-bottom:12px}
+  .sec-lead{color:var(--muted);max-width:52ch;margin-bottom:44px}
+
+  /* tezgâh */
+  .tezgah{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+  .urun{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:20px 0;border-bottom:1px solid #E3E8F1}
+  .urun h3{font-family:var(--display);font-size:21px;font-weight:500}
+  .urun .fiyat{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;align-self:start}
+  .urun p{color:var(--muted);font-size:15px;grid-column:1/-1}
+  .urun .saat{justify-self:start;grid-column:1/-1;display:inline-block;margin-top:6px;font-size:13px;color:var(--kobalt);background:var(--sis);padding:3px 9px;border-radius:999px}
+
+  /* sipariş adımları */
+  .siparis{background:var(--sis)}
+  .adimlar{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;counter-reset:a}
+  .adim{counter-increment:a}
+  .adim::before{content:counter(a);font-family:var(--display);font-weight:700;font-size:56px;color:var(--kabuk);display:block;line-height:1;margin-bottom:14px}
+  .adim h3{font-size:19px;margin-bottom:6px}
+  .adim p{color:var(--muted);font-size:16px}
+
+  /* iletişim */
+  .iletisim .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+  .bilgi dl{display:grid;grid-template-columns:auto 1fr;gap:14px 28px;margin-bottom:32px}
+  .bilgi dt{font-weight:700}
+  .bilgi dd{color:var(--muted)}
+  form{display:grid;gap:14px;background:var(--sis);padding:30px;border-radius:14px}
+  label{font-size:14px;font-weight:700;display:grid;gap:6px}
+  input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #CBD3E1;border-radius:8px;background:var(--white);color:var(--ink)}
+  input:focus,select:focus,textarea:focus{border-color:var(--kobalt);outline:none}
+  .ok{display:none;background:#DCFCE7;color:#14532D;padding:12px 14px;border-radius:8px;font-weight:700}
+  form.sent .ok{display:block}
+
+  footer{background:var(--kobalt-dark);color:rgba(255,255,255,.75);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;padding:28px;gap:16px;flex-wrap:wrap}
+
+  .wa{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  .wa svg{width:32px;height:32px}
+
+  @media (max-width:860px){
+    nav a.link{display:none}
+    .hero{padding:36px 0 64px}
+    .hero .wrap,.tezgah,.iletisim .wrap,.adimlar{grid-template-columns:1fr}
+    .hero .wrap{gap:40px}
+    h1{font-size:44px}
+    section{padding:64px 0}
+    h2.sec{font-size:32px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 30 Q20 2 36 30 Z" fill="#D9952F"/><rect x="2" y="30" width="36" height="5" rx="2" fill="#fff"/><path d="M14 24 Q20 14 26 24" stroke="#1B3A8C" stroke-width="3" fill="none"/></svg>
+      Köz Fırın
+    </a>
+    <nav>
+      <a class="link" href="#tezgah">Ürünler</a>
+      <a class="link" href="#siparis">Sipariş</a>
+      <a class="link" href="#iletisim">İletişim</a>
+      <a class="btn btn-kabuk" href="#iletisim">Sipariş ver</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Ekmeğiniz fırından çıktığı saatte.</h1>
+      <p class="lead">Mahallenin taş fırını. Ekşi maya, odun ateşi ve günde dört sıcak çıkış. Saatini bilin, sıcağına yetişin.</p>
+      <div class="actions">
+        <a class="btn btn-kabuk" href="#iletisim">WhatsApp'tan ayırt</a>
+        <a class="btn btn-line" href="#tezgah">Bugünkü ürünler</a>
+      </div>
+    </div>
+    <aside class="pano" aria-label="Sıcak ekmek saatleri">
+      <h2>Sıcak ekmek saatleri</h2>
+      <p class="now" id="now">Bugün</p>
+      <div class="next">
+        <div><div style="font-size:14px;color:var(--muted);margin-bottom:6px">Sıradaki çıkış</div><span class="t" id="nextTime">11:30</span></div>
+        <div class="c" id="nextCount"><b>42 dk</b>sonra</div>
+      </div>
+      <ul class="times" id="times">
+        <li data-t="07:00"><span>07:00</span><span>Ekşi mayalı köy ekmeği</span></li>
+        <li data-t="11:30"><span>11:30</span><span>Simit ve açma</span></li>
+        <li data-t="16:00"><span>16:00</span><span>Tam buğday, çavdar</span></li>
+        <li data-t="19:00"><span>19:00</span><span>Çörekotlu pide</span></li>
+      </ul>
+    </aside>
+  </div>
+</div>
+<div class="cini" aria-hidden="true"></div>
+
+<section id="tezgah">
+  <div class="wrap">
+    <h2 class="sec">Bugün tezgâhta</h2>
+    <p class="sec-lead">Her sabah aynı hamurdan, aynı ateşte. Biten ürün bir sonraki çıkışta yeniden gelir.</p>
+    <div class="tezgah">
+      <div class="urun"><h3>Ekşi mayalı köy ekmeği</h3><span class="fiyat">45 ₺</span><p>48 saat mayalanır, kalın kabuk, nemli iç. 750 g.</p><span class="saat">07:00 çıkışı</span></div>
+      <div class="urun"><h3>Susamlı simit</h3><span class="fiyat">20 ₺</span><p>Pekmeze batırılır, bol susamla taş fırında pişer.</p><span class="saat">11:30 çıkışı</span></div>
+      <div class="urun"><h3>Tam buğday ekmeği</h3><span class="fiyat">50 ₺</span><p>Yüzde yüz tam buğday unu, ceviz isteğe bağlı.</p><span class="saat">16:00 çıkışı</span></div>
+      <div class="urun"><h3>Tereyağlı açma</h3><span class="fiyat">25 ₺</span><p>Kat kat, yumuşak. Kahvaltının yanına.</p><span class="saat">11:30 çıkışı</span></div>
+      <div class="urun"><h3>Çavdar ekmeği</h3><span class="fiyat">55 ₺</span><p>Koyu, yoğun, uzun süre taze kalır.</p><span class="saat">16:00 çıkışı</span></div>
+      <div class="urun"><h3>Çörekotlu pide</h3><span class="fiyat">40 ₺</span><p>Yumurtalı, çörekotlu, akşam sofrası için.</p><span class="saat">19:00 çıkışı</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="siparis" class="siparis">
+  <div class="wrap">
+    <h2 class="sec">Ekmeğiniz sizi beklesin</h2>
+    <p class="sec-lead">Sıcak çıkışlar çabuk biter. Önceden yazın, sizin payınızı ayıralım.</p>
+    <div class="adimlar">
+      <div class="adim"><h3>WhatsApp'tan yazın</h3><p>Hangi ürün, kaç adet ve hangi çıkış saati.</p></div>
+      <div class="adim"><h3>Payınızı ayıralım</h3><p>Fırından çıkınca adınıza paketleyip kenara koyarız.</p></div>
+      <div class="adim"><h3>Gelip sıcak alın</h3><p>Çıkıştan sonraki bir saat içinde sırada beklemeden teslim.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="iletisim" class="iletisim">
+  <div class="wrap">
+    <div class="bilgi">
+      <h2 class="sec">Fırına uğrayın</h2>
+      <p class="sec-lead">Kokuyu sokağın başından alırsınız.</p>
+      <dl>
+        <dt>Adres</dt><dd>Örnek Mah. Değirmen Sk. No: 7</dd>
+        <dt>Açık</dt><dd>Her gün 06:30 – 20:30</dd>
+        <dt>Telefon</dt><dd>0 (5xx) xxx xx xx</dd>
+      </dl>
+      <a class="btn btn-kabuk" href="#iletisim">Yol tarifi al</a>
+    </div>
+    <form id="f" novalidate>
+      <label>Adınız<input name="ad" autocomplete="name" required></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel" required></label>
+      <label>Çıkış saati
+        <select name="saat"><option>07:00</option><option selected>11:30</option><option>16:00</option><option>19:00</option></select>
+      </label>
+      <label>Ne ayıralım?<textarea name="not" rows="3" placeholder="Örn. 2 köy ekmeği, 5 simit"></textarea></label>
+      <button class="btn btn-kabuk" type="submit">Siparişi ayırt</button>
+      <p class="ok" role="status">Siparişiniz ayrıldı. Fırından çıkınca sizi arayacağız.</p>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© Köz Fırın</span><span>Bu site bir tasarım örneğidir.</span></div></footer>
+
+<a class="wa" href="#iletisim" aria-label="WhatsApp ile yazın">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.4.7 4.7 1.9 6.6L3 29l7.1-2.2c1.8 1 3.8 1.5 5.9 1.5 7 0 12.6-5.6 12.6-12.6S23 3 16 3zm0 22.9c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.2 1.3 1.4-4.1-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.5 9.8 10.2 5.1 16 5.1s10.5 4.7 10.5 10.5S21.8 25.9 16 25.9zm5.8-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg>
+</a>
+
+<script>
+(function(){
+  var items=[].slice.call(document.querySelectorAll('#times li'));
+  function tick(){
+    var d=new Date(), mins=d.getHours()*60+d.getMinutes(), next=null;
+    items.forEach(function(li){
+      var p=li.dataset.t.split(':'), m=+p[0]*60+ +p[1];
+      li.classList.remove('past','is-next');
+      if(m<=mins) li.classList.add('past');
+      else if(!next){next={li:li,m:m}}
+    });
+    var days=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+    document.getElementById('now').textContent=days[d.getDay()]+', saat '+d.toTimeString().slice(0,5);
+    var nt=document.getElementById('nextTime'), nc=document.getElementById('nextCount');
+    if(next){
+      next.li.classList.add('is-next');
+      var diff=next.m-mins, h=Math.floor(diff/60), r=diff%60;
+      nt.textContent=next.li.dataset.t;
+      nc.innerHTML='<b>'+(h?h+' sa ':'')+r+' dk</b>sonra';
+    } else {
+      nt.textContent='07:00'; nc.innerHTML='<b>Yarın sabah</b>ilk çıkış';
+    }
+  }
+  tick(); setInterval(tick,30000);
+  document.getElementById('f').addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!this.ad.value.trim()||!this.tel.value.trim()){this.ad.focus();return}
+    this.classList.add('sent');
+  });
+})();
+</script>
+</body>
+</html>
